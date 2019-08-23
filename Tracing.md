@@ -4,11 +4,13 @@ This page describes the method to obtain traces once https://github.com/h2o/quic
 
 The H2O project implements dtrace (or eBPF) probes, to let the users obtain traces in a cross-protocol-stack manner.
 
+Each subproject defines it's own probe definition in file named `<subproject>-probes.d`.
+
 ## Generating the Trace Script
 
-Quicly provides a script to generate dtrace / ebpf scripts from the probe definition.
+In case of quicly, a helper program is provided for generating dtrace / ebpf script from the probe definition file.
 
-Running `misc/probe2trace.pl < quicly-probes.d > trace.d` will generate a trace script by reading the probe definitions found in quicly-probes.d.
+Run `misc/probe2trace.pl < quicly-probes.d > trace.d` to generate and save the trace script as `trace.d`.
 
 ## Collecting the Trace on macOS
 
