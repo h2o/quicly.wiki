@@ -24,8 +24,17 @@ The trace log is stored in `trace.out`.
 
 As the log would contain both the output of the dtrace command and the output from the script, apply `egrep '^{'`, to extract the output from the script (i.e., JSON logging).
 
+Alternatively, you can specify the process ID of the cli command by using the `-p` option.
+
 ## Collecting the Trace on Linux
 
-To collect the trace log on linux, invoke the command tat you want to run via bpftrace.
+On linux, we recommend to designate the process to be traced by using the process id.
+It is a bit difficult to specify the process using the path, as the path needs to be specified in the command line and also in the probe script.
 
-TBD
+First, run the cli command as usual.
+
+Then, invoke the bpftrace command.
+
+```
+% sudo bpftrace -p PID_OF_CLI_COMMAND trace.d
+```
