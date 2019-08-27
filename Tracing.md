@@ -6,13 +6,15 @@ The H2O project implements dtrace (or eBPF) probes, to let the users obtain trac
 
 Each subproject defines it's own probe definition in file named `<subproject>-probes.d`.
 
-## Generating the Trace Script
+## Step 1. Generating the Trace Script
 
 In case of quicly, a helper program is provided for generating dtrace / ebpf script from the probe definition file.
 
 Run `misc/probe2trace.pl < quicly-probes.d > trace.d` to generate and save the trace script as `trace.d`.
 
-## Collecting the Trace on macOS
+## Step 2. Collecting the Trace
+
+### macOS 
 
 To collect the trace log on macOS, invoke the command that you want to run via dtrace.
 The example below runs the cli command, with `trace.d` script being attached.
@@ -26,7 +28,7 @@ As the log would contain both the output of the dtrace command and the output fr
 
 Alternatively, you can specify the process ID of the cli command by using the `-p` option.
 
-## Collecting the Trace on Linux
+### linux
 
 On linux, we recommend to designate the process to be traced by using the process id.
 It is a bit difficult to specify the process using the path, as the path needs to be specified in the command line and also in the probe script.
