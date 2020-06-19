@@ -50,7 +50,7 @@ user 0 nice 0 sys 0 idle 600 iowait 0 hardirq 0 softirq 0 rxpackets 3 rxbytes 18
 
 After running `sleep 1`, the command reports that 600 ticks (6 core * 100 ticks; one tick is 10ms) were spent in idle state, while no measurable amount of time were spent in other categories (user, nice, sys, iowait, hardirq, softirq).  The CPU usage of a transport congesting the network is calculated as `1 - idle / (user+nice+sys+idle+iowait+hardirq+softirq)`.
 
-The command also reports that 3 packets (180 bytes) were received on the NIC during that period.
+In this example, the command is also reporting that 3 packets (180 bytes in total) were received on the NIC during that period.
 
 ## Measuring the cost of crypto
 
