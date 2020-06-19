@@ -28,3 +28,23 @@ On the receiver-side, run `cli -M 10000000000 -m 10000000000 -p /20000000000 -O 
 On the receiver-side, run `cli -k server.key -c server.crt -y aes128gcmsha256 -B 0.0.0.0 4433`.
 
 On the sender-side, run `cli -B <receiver-address> 4433`. This instructs the sender to continue pushing data at full speed. When enough data is taken, press Ctrl-C to stop the sender.
+
+## Collecting CPU and network usage
+
+While running the endpoints at full speed, [procstat](https://gist.github.com/kazuho/0178ebbf83a103ed99813a998876fd69) was used for collecting the amount of CPU times being spent and also the amount of packets / bytes being transmitted.
+
+To give an example, below is the output of `procstat` command, running `sleep 1`, while monitoring traffic on `enp1s0f1`.
+
+```
+$ procstat -nic enp1s0f1 sleep 1
+user 0 nice 0 sys 0 idle 600 iowait 0 hardirq 0 softirq 0 rxpackets 3 rxbytes 180 txpackets 0 txbytes 0
+```
+
+After running `sleep 1`, the command reports that 600 ticks (6 core * 100 ticks; one tick is 10ms) were spent in idle state, while no measurable amount of time were spent in other categories (user, nice, sys, iowait, hardirq, softirq).  The CPU usage of a transport congesting the network is calculated as `1 - idle / (user+nice+sys+idle+iowait+hardirq+softirq)`.
+
+The command also reports that 3 packets (180 bytes) were received on the NIC during that period.
+
+## Measuring the cost of crypto
+
+The endpoints were run using the `perf` command, and the cost of the functions were collected.
+
