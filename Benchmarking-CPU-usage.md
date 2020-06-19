@@ -23,11 +23,17 @@ On the sender-side, run `cli -k server.key -c server.crt -y aes128gcmsha256 -G 0
 
 On the receiver-side, run `cli -M 10000000000 -m 10000000000 -p /20000000000 -O -u 1472 <sender-address> 4433`. This instructs the receiver to fetch 20GB of data from the server, using a UDP datagrams with payload size of 1,472 bytes. It sets connection- and stream-level flow control to 10GB to avoid potential issues caused by flow control limits.
 
+Note: quicly running as a server uses the payload size of the first datagram it receives for a given connection as the maximum payload size of the egress packets of that connection. Therefore, setting the UDP payload size of the client Initial packet changes the datagram size that the server uses (for testing jumbo packets, you also need to increase the maximum accepted payload size using the `-U` option).
+
 ### picotls
 
 On the receiver-side, run `cli -k server.key -c server.crt -y aes128gcmsha256 -B 0.0.0.0 4433`.
 
 On the sender-side, run `cli -B <receiver-address> 4433`. This instructs the sender to continue pushing data at full speed. When enough data is taken, press Ctrl-C to stop the sender.
+
+### Changing MTU
+
+At the IP-level, `ifconfig` command was used to change the MTU. In addition, `-u` and `-U` option of quicly/cli were used to change the initial UDP payload size as well as the maximum acceptable UDP payload size.
 
 ## Collecting CPU and network usage
 
