@@ -7,6 +7,8 @@ This page explains how the CPU usage of quicly serving at a fixed rate can be ta
 |CPU|Intel Core i5 9400 @ 4GHz|AMD Ryzen 3 3200G @ 3.6GHz|
 |NIC|Intel X550|Aquantia aqc107|
 
+Linux 5.6.5 was used on both endpoints.
+
 To eliminate confusion caused by tasks being distributed differently among multiple CPU cores, both the sender and receiver had all the CPU cores disabled except one core. This was done by setting `/sys/devices/system/cpu/cpuX/online` to zero for all X but zero. CPU clocks were set to the respective rates by adjusting /sys/devices/system/cpu/cpu*/scaling_(min|max)_freq.
 
 The throughput of the receiver was capped to 5gbe by using `ethtool`, as quicly/cli command running as client does not yet support GRO and therefore cannot handle data arriving at 10gbe line rate.
